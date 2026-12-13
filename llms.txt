@@ -4,6 +4,7 @@
 
 - Repository: https://github.com/Inception-Engine-Systems/mcp-capsules
 - Interactive Workbench: https://inception-engine-systems.github.io/mcp-capsules/
+- Architecture Essay: https://inception-engine-systems.github.io/mcp-capsules/article.html
 - Organization: https://inceptionengine.systems
 - Author: https://justinaharoni.com
 - License: Apache-2.0
@@ -23,3 +24,4 @@
 - [TypeScript / ESM SDK](src/index.mjs)
 - [Type Definitions](src/index.d.ts)
 - [Interactive Workbench](docs/index.html)
+- [Architecture Essay](docs/article.html)

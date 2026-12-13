@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond Serial Tool Ping-Pong: Compiled MCP Capability Capsules, Wave DAGs &amp; 4 KB Claim-Check Handles</title>
+  <meta name="description" content="How systems.inceptionengine/* eliminates the 4-turn lazy discovery tax, 120 KB payload context cliffs, and partial-mutation drift in Model Context Protocol hosts.">
+  <meta name="author" content="Justin Aharoni">
+  <link rel="canonical" href="https://inception-engine-systems.github.io/mcp-capsules/article.html">
+
+  <!-- OpenGraph / Medium Import Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Beyond Serial Tool Ping-Pong: Why We Built MCP Capsules for Compiled Skills, Wave DAGs, and 4 KB Claim-Check Handles">
+  <meta property="og:description" content="Zero-dependency Python 3.10+ and TypeScript/Node 20+ SDKs for AST-sliced capability capsules (~80% schema compression), Kahn parallel-wave Saga DAGs, and 4 KB Claim-Check handles.">
+  <meta property="og:url" content="https://inception-engine-systems.github.io/mcp-capsules/article.html">
+  <meta property="og:site_name" content="Inception Engine Systems">
+  <meta property="og:image" content="https://inception-engine-systems.github.io/mcp-capsules/hero-architecture.png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1350">
+  <meta property="article:author" content="Justin Aharoni">
+  <meta property="article:published_time" content="2026-12-13T11:30:00Z">
+  <meta property="article:tag" content="Model Context Protocol">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="Open Source">
+  <meta property="article:tag" content="Software Architecture">
+  <meta property="article:tag" content="TypeScript">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Beyond Serial Tool Ping-Pong: Compiled MCP Capability Capsules &amp; Wave DAGs">
+  <meta name="twitter:description" content="Eliminate the 4-turn lazy discovery tax, 120 KB context cliffs, and partial-mutation drift in MCP hosts.">
+  <meta name="twitter:image" content="https://inception-engine-systems.github.io/mcp-capsules/hero-architecture.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Beyond Serial Tool Ping-Pong: Why We Built MCP Capsules for Compiled Skills, Parallel Wave DAGs, and 4 KB Claim-Check Handles",
+    "description": "How systems.inceptionengine/* solves context bloat, serial round-trip latency, oversized payloads, and non-transactional failures in Model Context Protocol hosts.",
+    "author": {
+      "@type": "Person",
+      "name": "Justin Aharoni",
+      "url": "https://justinaharoni.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Inception Engine Systems",
+      "url": "https://inceptionengine.systems"
+    },
+    "datePublished": "2026-12-13",
+    "mainEntityOfPage": "https://inception-engine-systems.github.io/mcp-capsules/article.html",
+    "image": "https://inception-engine-systems.github.io/mcp-capsules/hero-architecture.png",
+    "codeRepository": "https://github.com/Inception-Engine-Systems/mcp-capsules",
+    "license": "https://opensource.org/licenses/Apache-2.0"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-limestone: #F2EFE9;
+      --surface-stone: #FAF8F4;
+      --surface-recessed: #EAE4D9;
+      --ink-primary: #181715;
+      --ink-secondary: #585249;
+      --ink-subtle: #787166;
+      --emerald-core: #0C6B4E;
+      --emerald-bright: #128562;
+      --emerald-tint: #E0EFE9;
+      --ember-warn: #9E3A24;
+      --ember-tint: #F7E7E3;
+      --hairline: #D8D1C4;
+      --hairline-strong: #BFB6A6;
+      --radius-sm: 8px;
+      --radius-md: 13px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-limestone);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-limestone);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(12, 107, 78, 0.065), transparent 38%),
+        radial-gradient(circle at 88% 72%, rgba(158, 58, 36, 0.045), transparent 40%);
+      line-height: 1.72;
+    }
+
+    .reading-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 60;
+      background: rgba(216, 209, 196, 0.45);
+    }
+
+    .reading-progress {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald-core);
+      transform-origin: left center;
+      transition: width 120ms linear;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 13px;
+      padding: 13px 21px;
+      background: rgba(250, 248, 244, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+      min-width: 0;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-mark {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--emerald-core);
+      color: #FAF8F4;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-stone);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 180ms var(--ease-studio), border-color 180ms var(--ease-studio), background-color 180ms var(--ease-studio);
+    }
+
+    .btn:hover {
+      border-color: var(--emerald-core);
+      transform: translateY(-1px);
+    }
+
+    .btn-workbench {
+      background: var(--emerald-core);
+      color: #FAF8F4;
+      border-color: var(--emerald-core);
+    }
+
+    .btn-workbench:hover {
+      background: var(--emerald-bright);
+      border-color: var(--emerald-bright);
+    }
+
+    .article-shell {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 34px 21px 89px;
+    }
+
+    article.editorial-broadsheet {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
+      background: var(--surface-stone);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 34px 34px 55px;
+      box-shadow: 0 12px 34px rgba(24, 23, 21, 0.05);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 13px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--emerald-core);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .live-dot {
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-core);
+      display: inline-block;
+      animation: pulseBeacon 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.95); }
+    }
+
+    h1 {
+      margin: 0 0 13px;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .subtitle {
+      margin: 0 0 21px;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-width: 65ch;
+    }
+
+    .byline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 13px;
+      padding: 13px 0;
+      margin-bottom: 21px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .byline-bar a {
+      color: var(--emerald-core);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .byline-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+      margin: 21px 0 34px;
+    }
+
+    .kpi-cell {
+      padding: 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-limestone);
+      border: 1px solid var(--hairline);
+    }
+
+    .kpi-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--emerald-core);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    figure {
+      margin: 21px 0 34px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-limestone);
+      border: 1px solid var(--hairline);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+    }
+
+    figcaption {
+      margin-top: 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    h2 {
+      margin: 34px 0 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    h3 {
+      margin: 21px 0 8px;
+      font-family: var(--font-sans);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 16.5px;
+      color: var(--ink-primary);
+      max-width: 68ch;
+    }
+
+    ul, ol {
+      margin: 0 0 21px;
+      padding-left: 21px;
+      max-width: 68ch;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--surface-recessed);
+      color: var(--ink-primary);
+      padding: 2px 6px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      max-width: 100%;
+      margin: 13px 0 21px;
+      padding: 21px;
+      border-radius: var(--radius-sm);
+      background: #181715;
+      color: #F2EFE9;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.58;
+      border: 1px solid #2D2A26;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+      overflow-wrap: normal;
+    }
+
+    blockquote {
+      margin: 21px 0;
+      padding: 13px 21px;
+      border-left: 3px solid var(--emerald-core);
+      background: var(--emerald-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 15.5px;
+      color: var(--ink-primary);
+      max-width: 65ch;
+    }
+
+    .table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 21px 0 34px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--surface-stone);
+    }
+
+    th, td {
+      padding: 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    th {
+      background: var(--surface-recessed);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .delta-good {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--emerald-core);
+    }
+
+    .article-footer {
+      margin-top: 34px;
+      padding-top: 21px;
+      border-top: 2px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .author-bio {
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 65ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 13px;
+      }
+      .header-nav .btn-secondary {
+        display: none;
+      }
+      .btn-workbench {
+        padding: 0 13px;
+        font-size: 12px;
+      }
+      .article-shell {
+        padding: 21px 13px 55px;
+      }
+      article.editorial-broadsheet {
+        padding: 21px 16px 34px;
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-rail" aria-hidden="true">
+    <div class="reading-progress" id="readingProgress"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="brand-cluster">
+      <div class="brand-mark" aria-hidden="true">MC</div>
+      <div class="brand-meta">
+        <span class="brand-name">Inception Engine Systems</span>
+        <span class="brand-sub">systems.inceptionengine/* Engineering Note</span>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Article Navigation">
+      <a class="btn btn-secondary" href="https://github.com/Inception-Engine-Systems/mcp-capsules">GitHub Repo</a>
+      <a class="btn btn-workbench" data-intent="primary" href="https://inception-engine-systems.github.io/mcp-capsules/">Launch Interactive Workbench</a>
+    </nav>
+  </header>
+
+  <main class="article-shell">
+    <article class="editorial-broadsheet">
+      <div class="eyebrow-row">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>OPEN SOURCE RELEASE · APACHE-2.0 · PYTHON 3.10+ &amp; TYPESCRIPT / NODE 20+</span>
+      </div>
+
+      <h1>Beyond Serial Tool Ping-Pong: Why We Built MCP Capsules for Compiled Skills, Parallel Wave DAGs, and 4 KB Claim-Check Handles</h1>
+
+      <p class="subtitle">How <code>systems.inceptionengine/*</code> eliminates the 4-turn lazy discovery tax, 120 KB payload context cliffs, and partial-mutation drift in production Model Context Protocol hosts.</p>
+
+      <div class="byline-bar">
+        <span>By <a href="https://justinaharoni.com">Justin Aharoni</a> · <a href="https://inceptionengine.systems">Inception Engine Systems</a></span>
+        <span>Published December 13, 2026 · 7 min read</span>
+      </div>
+
+      <div class="kpi-strip" role="region" aria-label="Measured Benchmarks">
+        <div class="kpi-cell">
+          <span class="kpi-val">-83.0%</span>
+          <span class="kpi-lbl">Scoped Schema Tokens</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val">&lt;= 350</span>
+          <span class="kpi-lbl">Tokens / Skill Slice</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val">-99.5%</span>
+          <span class="kpi-lbl">64 KB Spill Envelope</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-val">100 pts</span>
+          <span class="kpi-lbl">Purity Linter Rubric</span>
+        </div>
+      </div>
+
+      <figure>
+        <img src="hero-architecture.svg" alt="MCP Capsules architecture showing AST skill slicing, compact TypeScript signatures, Kahn parallel-wave Saga DAG execution, 4 KB Claim-Check pointer handles, and the 100-point purity linter." width="1200" height="675">
+        <figcaption>Figure 1: End-to-end execution across the three <code>systems.inceptionengine/*</code> extensions and the 100-point Host-Orchestration Purity Linter.</figcaption>
+      </figure>
+
+      <p>If you have deployed Model Context Protocol (MCP) tools in production beyond a handful of toy functions, you have already hit the three structural walls of traditional "MCP 2.0 + Markdown Skills" architectures.</p>
+
+      <p>First comes the <strong>context bloat versus lazy discovery dilemma</strong>. Stuffing full <code>SKILL.md</code> playbooks and verbose JSON Schemas for 12 to 40 tools into every prompt burns thousands of input tokens before the model reasons about a single domain problem. Switch to lazy tool search ("search tools, load schema, read skill, then call") and you pay a 3-to-4-turn latency tax on every workflow.</p>
+
+      <p>Second comes the <strong>payload context cliff</strong>. When a tool returns a 64 KB query result or telemetry dump, traditional MCP pipes all ~16,000 tokens straight through the model's context window just so the agent can extract one identifier and pass it to the next tool. At 120 KB, payloads truncate or blow through budget limits entirely.</p>
+
+      <p>Third comes <strong>partial-mutation drift</strong>. In a multi-step deployment, billing, or infrastructure workflow, executing steps serially across LLM turns leaves no transactional boundary. When step 3 of 4 fails on a missing field or API error, steps 1 and 2 remain half-applied in production.</p>
+
+      <p>Today we are open-sourcing <a href="https://github.com/Inception-Engine-Systems/mcp-capsules"><strong><code>mcp-capsules</code></strong></a> (Apache-2.0, zero external runtime dependencies for <strong>Python 3.10+</strong> and <strong>TypeScript / Node.js 20+</strong>), alongside its specification <a href="https://github.com/Inception-Engine-Systems/mcp-capsules/blob/main/specs/SEP-CAPSULES-DAGS-CLAIMCHECK.md"><code>SEP-CAPSULES-DAGS-CLAIMCHECK.md</code></a> under the <code>systems.inceptionengine/*</code> namespace and a live <a href="https://inception-engine-systems.github.io/mcp-capsules/">Interactive Protocol Workbench</a>.</p>
+
+      <h2>Three Composable Protocol Extensions</h2>
+
+      <p>Rather than replacing MCP, <code>mcp-capsules</code> defines three backward-compatible extensions advertised during <code>initialize</code> under <code>capabilities.extensions</code>:</p>
+
+      <ul>
+        <li><strong><code>systems.inceptionengine/capsules</code></strong>: AST Markdown skill micro-slicing (<code>&lt;= 350</code> tokens per section) paired with a compact TypeScript call signature compiler (~70% to 83% schema token compression).</li>
+        <li><strong><code>systems.inceptionengine/wave-dag</code></strong>: Deterministic Kahn topological parallel-wave execution with zero-copy host RAM bindings (<code>$node</code>, <code>$handle</code>, <code>$input</code>), SHA-256 pure-read memoization, <code>expectedFields</code> contracts, and reverse-topological Saga compensating rollbacks (<code>$result</code>).</li>
+        <li><strong><code>systems.inceptionengine/claim-check</code></strong>: Automatic content-addressed spilling of results larger than <code>4,096</code> UTF-8 bytes into <code>mcp3://handle/&lt;sha256&gt;</code> handles with dot/bracket path projection and bounded pagination.</li>
+      </ul>
+
+      <h2>1. AST Skill Micro-Slicing &amp; Compact TypeScript Signatures</h2>
+
+      <p>Traditional hosts feed raw JSON Schema objects to the model (<code>type</code>, nested <code>properties</code>, repetitive <code>description</code> prose, <code>required</code> arrays) alongside entire Markdown runbooks. Even a modest 12-tool workspace consumes 3,268 to 3,420 tokens of tool schema alone, plus thousands more tokens of Markdown instructions.</p>
+
+      <p><code>compile_capsule</code> / <code>compileCapsule</code> solves both problems deterministically:</p>
+
+      <ol>
+        <li><strong>Fence-Aware AST Slicer (<code>slice_skill_markdown</code>)</strong>: Splits <code>SKILL.md</code> at <code>#</code>, <code>##</code>, and <code>###</code> boundaries without ever breaking inside fenced code blocks, assigns canonical <code>skill://&lt;skillId&gt;#&lt;slug&gt;</code> URIs, caps each slice at <code>&lt;= 350</code> tokens (<code>ceil(chars / 4)</code>), and scores slices against the task intent.</li>
+        <li><strong>Compact Signature Compiler (<code>compact_tool_signature</code>)</strong>: Emits single-line TypeScript call signatures with required fields sorted first, optional <code>?</code> fields next, inline union enums, and an explicit 5-class effect lattice annotation: <code>PURE_READ</code>, <code>EPHEMERAL_STAGE</code>, <code>IDEMPOTENT_WRITE</code>, <code>STATEFUL_MUTATION</code>, or <code>EXTERNAL_ACTUATION</code>.</li>
+      </ol>
+
+<pre><code class="language-typescript">deploy_release({digest: string, environment: "staging"|"production", serviceName: string, dryRun?: boolean}) /* EXTERNAL_ACTUATION */</code></pre>
+
+      <p>Here is how you compile an intent-scoped capsule and audit schema purity in <strong>TypeScript / Node.js 20+</strong>:</p>
+
+<pre><code class="language-javascript">import {
+  ClaimCheckStore,
+  auditToolSchema,
+  compileCapsule,
+} from "@inception-engine-systems/mcp-capsules";
+
+const toolDef = {
+  name: "get_artifact_digest",
+  description: "Returns SHA-256 digest and size metadata for a release artifact.",
+  annotations: {
+    readOnlyHint: true,
+    idempotentHint: true,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
+  outputSchema: {
+    type: "object",
+    properties: { digest: { type: "string" }, sizeBytes: { type: "number" } },
+  },
+  inputSchema: {
+    type: "object",
+    properties: {
+      service: { type: "string", description: "Canonical service slug." },
+      version: { type: "string", description: "Immutable build tag." },
+    },
+    required: ["service", "version"],
+  },
+};
+
+const capsule = compileCapsule({
+  intent: "verify artifact digest",
+  skills: [{ id: "release-ops", markdown: "## Verify\nCheck immutable digest." }],
+  tools: [toolDef],
+});
+
+console.log(capsule.tools[0].compactSignature);
+console.log("Schema savings:", capsule.metrics.tokenSavingsPct + "%");
+console.log("Purity score:", auditToolSchema(toolDef).score);</code></pre>
+
+      <h2>2. Kahn Parallel-Wave DAGs with Reverse-Topological Saga Rollback</h2>
+
+      <p>Once the model holds a compiled Capability Capsule, it does not need to ping-pong back through the host four times to run a four-step diamond workflow. Instead, it emits a single declarative <code>WaveDag</code>.</p>
+
+      <p>The host scheduler (<code>execute_wave_dag</code> / <code>executeWaveDag</code>) runs <strong>Kahn's topological sort</strong> with deterministic lexical ordering inside each wave:</p>
+
+      <ul>
+        <li><strong>Fail-fast validation</strong>: Cycles and unknown dependencies raise <code>DagCycleError</code> before any tool executes.</li>
+        <li><strong>Concurrent waves</strong>: Independent nodes run in parallel within each wave (<code>ThreadPoolExecutor</code> in Python, <code>Promise.all</code> in Node.js).</li>
+        <li><strong>Zero-copy RAM wiring</strong>: Resolves <code>$node.&lt;stepId&gt;.&lt;dotPath&gt;</code>, <code>$handle:&lt;uri&gt;#&lt;dotPath&gt;</code>, and <code>$input.&lt;key&gt;</code> directly in host memory while preserving native JSON types.</li>
+        <li><strong>Pure-read memoization</strong>: Marking <code>readOnly: true</code> caches identical tool calls by canonical SHA-256 input keys.</li>
+        <li><strong>Contract verification and Saga compensation</strong>: If any node throws or omits a field listed in <code>expectedFields</code>, execution halts immediately and invokes <code>compensate</code> handlers in strict reverse topological completion order, with access to <code>$result.&lt;path&gt;</code>.</li>
+      </ul>
+
+<pre><code class="language-python">from mcp_capsules import ClaimCheckVault, execute_wave_dag
+
+vault = ClaimCheckVault(threshold_bytes=4096)
+
+def runner(tool_name, args):
+    if tool_name == "get_artifact_digest":
+        return {"digest": "sha256:9f86d081", "sizeBytes": 2048}
+    if tool_name == "get_service_health":
+        return {"healthy": True, "p99Ms": 14}
+    if tool_name == "deploy_release":
+        return {"releaseId": "rel_8821", "digest": args["digest"]}
+    if tool_name == "rollback_release":
+        return {"rolledBack": args["releaseId"]}
+    return {"eventId": "evt_109"}
+
+result = execute_wave_dag(
+    nodes=[
+        {"id": "digest", "toolName": "get_artifact_digest", "readOnly": True, "arguments": {"service": "api"}},
+        {"id": "health", "toolName": "get_service_health", "readOnly": True, "arguments": {"service": "api"}},
+        {
+            "id": "deploy",
+            "toolName": "deploy_release",
+            "dependsOn": ["health"],
+            "arguments": {"digest": "$node.digest.digest"},
+            "expectedFields": ["releaseId"],
+            "compensate": {"toolName": "rollback_release", "arguments": {"releaseId": "$result.releaseId"}},
+        },
+        {
+            "id": "audit",
+            "toolName": "emit_audit_event",
+            "arguments": {"releaseId": "$node.deploy.releaseId"},
+            "expectedFields": ["eventId"],
+        },
+    ],
+    runner=runner,
+    claim_check=vault,
+)
+# result["waves"] -> [["digest", "health"], ["deploy"], ["audit"]]</code></pre>
+
+      <blockquote>In the example above, <code>digest</code> and <code>health</code> execute concurrently in Wave 0, <code>deploy</code> consumes <code>$node.digest.digest</code> directly from host memory, and any downstream failure unwinds <code>deploy</code> automatically via <code>rollback_release</code>.</blockquote>
+
+      <h2>3. The 4 KB Claim-Check Pointer Vault (<code>mcp3://handle/&lt;sha256&gt;</code>)</h2>
+
+      <p>When a tool returns a serialized UTF-8 payload larger than <code>4,096</code> bytes, <code>ClaimCheckVault</code> / <code>ClaimCheckStore</code> computes the SHA-256 digest of canonical JSON, retains the full object in host RAM, and hands the model a compact 307-byte envelope:</p>
+
+<pre><code class="language-json">{
+  "_claimCheck": true,
+  "extension": "systems.inceptionengine/claim-check",
+  "uri": "mcp3://handle/a8c4e1...",
+  "sha256": "a8c4e1...",
+  "bytes": 63823,
+  "summary": { "kind": "object", "keyCount": 1, "keys": ["records"] }
+}</code></pre>
+
+      <p>Downstream DAG nodes bind <code>$handle:mcp3://handle/a8c4e1...#records[0].service</code> directly without inflating model context, and models can inspect bounded projections on demand via <code>read_handle</code> (or <code>mcp-capsules read-handle --uri ... --path records --offset 0 --limit 20</code>). On a 63,823-byte payload (~15,956 estimated tokens), the Claim-Check envelope consumes just ~77 tokens, a <strong>99.5% token reduction</strong>.</p>
+
+      <h2>4. The 100-Point Host-Orchestration Purity Linter</h2>
+
+      <p>Poorly designed tool schemas silently degrade every agent runtime: mega-tools named <code>execute_all</code>, enums with 20 sub-commands, unannotated destructive operations, and parameters named <code>api_key</code> or <code>bearer_token</code> that tempt models to pass secrets through tool arguments.</p>
+
+      <p><code>audit_tool_schema</code> / <code>auditToolSchema</code> grades every MCP tool out of 100 across five deterministic dimensions:</p>
+
+      <ul>
+        <li><strong>Atomic Primitive Purity (25 pts)</strong>: Flags multi-step mega-workflow verbs and dispatcher enums exceeding 8 branches.</li>
+        <li><strong>Compact Token Budget (20 pts)</strong>: Awards full credit at <code>&lt;= 450</code> raw schema tokens.</li>
+        <li><strong>MCP Behavioral Annotations (20 pts)</strong>: Verifies explicit boolean <code>readOnlyHint</code>, <code>idempotentHint</code>, <code>destructiveHint</code>, and <code>openWorldHint</code> (5 pts each).</li>
+        <li><strong>Output Contract Clarity (15 pts)</strong>: Rewards explicit <code>outputSchema</code> definitions paired with clear return-structure prose.</li>
+        <li><strong>Secret-Free Schema Hygiene (20 pts)</strong>: Penalizes raw credential argument names and embedded private-key or bearer literals.</li>
+      </ul>
+
+      <h2>Reproducible Benchmarks</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Raw MCP 2.0 Baseline</th>
+              <th><code>mcp-capsules</code> v1.0.0</th>
+              <th>Measured Delta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12-Tool Workspace Schema Payload</td>
+              <td>3,268 to 3,420 tokens</td>
+              <td>958 tokens (all) / ~580 scoped</td>
+              <td class="delta-good">-70.69% to -83.0%</td>
+            </tr>
+            <tr>
+              <td>Skill Context Loaded per Task</td>
+              <td>1,093 to 2,100+ tokens</td>
+              <td>&lt;= 350 tokens / AST slice</td>
+              <td class="delta-good">-61.85% to -83.3%</td>
+            </tr>
+            <tr>
+              <td>4-Step Diamond Workflow Latency</td>
+              <td>4 LLM round-trips</td>
+              <td>1 Wave DAG dispatch (parallel waves)</td>
+              <td class="delta-good">-75% round-trips</td>
+            </tr>
+            <tr>
+              <td>63,823-Byte JSON Result Spill</td>
+              <td>~15,956 tokens</td>
+              <td>307-byte envelope (~77 tokens)</td>
+              <td class="delta-good">-99.5%</td>
+            </tr>
+            <tr>
+              <td>Runtime Dependencies</td>
+              <td>Varies by host wrapper</td>
+              <td>0 external packages (Python &amp; Node)</td>
+              <td class="delta-good">Zero-dep stdlib</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Try It Now</h2>
+
+<pre><code class="language-bash">git clone https://github.com/Inception-Engine-Systems/mcp-capsules.git
+cd mcp-capsules
+pip install -e .
+mcp-capsules lint --file my_tool.json</code></pre>
+
+      <footer class="article-footer">
+        <p class="author-bio">Justin Aharoni is a creative director, technologist, and systems architect working on local-first infrastructure, media workflows, and open-source systems engineering while exploring methods of how synthetic intelligence is shaping our future.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://github.com/Inception-Engine-Systems/mcp-capsules">View Source on GitHub</a>
+          <a class="btn" href="https://github.com/Inception-Engine-Systems/mcp-capsules/blob/main/specs/SEP-CAPSULES-DAGS-CLAIMCHECK.md">Read SEP Specification</a>
+          <a class="btn" href="https://inception-engine-systems.github.io/mcp-capsules/">Open Interactive Workbench</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const bar = document.getElementById("readingProgress");
+      if (!bar) return;
+      let ticking = false;
+      function updateProgress() {
+        ticking = false;
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+        bar.style.width = pct.toFixed(2) + "%";
+      }
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

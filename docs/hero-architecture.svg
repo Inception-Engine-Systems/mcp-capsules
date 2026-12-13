@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="mcpCapsulesArchTitle mcpCapsulesArchDesc">
+  <title id="mcpCapsulesArchTitle">MCP Capsules Protocol Extensions Architecture</title>
+  <desc id="mcpCapsulesArchDesc">End-to-end data flow from raw MCP skill playbooks and verbose JSON schemas through the AST Capability Capsule Compiler, Kahn Parallel-Wave Saga DAG Executor, 4 KB Claim-Check Pointer Vault, and 100-Point Purity Linter.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2EFE9" />
+      <stop offset="55%" stop-color="#F6F3ED" />
+      <stop offset="100%" stop-color="#ECE7DC" />
+    </linearGradient>
+    <radialGradient id="emeraldHalo" cx="18%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#0C6B4E" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#0C6B4E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="emberHalo" cx="84%" cy="84%" r="46%">
+      <stop offset="0%" stop-color="#9E3A24" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#9E3A24" stop-opacity="0" />
+    </radialGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#181715" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0C6B4E" />
+    </marker>
+    <marker id="arrowEmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9E3A24" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Backdrop -->
+  <rect width="1200" height="675" fill="url(#bgGrad)" />
+  <rect width="1200" height="675" fill="url(#emeraldHalo)" />
+  <rect width="1200" height="675" fill="url(#emberHalo)" />
+
+  <!-- Architectural Grid Rules -->
+  <g stroke="#D8D1C4" stroke-width="1" opacity="0.6">
+    <line x1="44" y1="94" x2="1156" y2="94" />
+    <line x1="44" y1="618" x2="1156" y2="618" />
+  </g>
+
+  <!-- Header Strip -->
+  <text x="44" y="44" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#0C6B4E">SYSTEMS.INCEPTIONENGINE/*  |  PROTOCOL EXTENSIONS V1.0</text>
+  <text x="44" y="75" font-family="'Fraunces', Georgia, serif" font-size="23" font-weight="600" fill="#181715">MCP Capsules: AST Slicing, Parallel Wave DAGs &amp; 4 KB Claim-Check</text>
+  <rect x="968" y="36" width="188" height="34" rx="17" fill="#E0EFE9" stroke="#0C6B4E" stroke-opacity="0.35" />
+  <text x="1062" y="57" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#0C6B4E">ZERO RUNTIME DEPS</text>
+
+  <!-- Stage 1: Raw Host Inputs -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="120" width="232" height="236" rx="13" fill="#FAF8F4" stroke="#D8D1C4" stroke-width="1.5" />
+  </g>
+  <rect x="44" y="120" width="232" height="34" rx="13" fill="#EAE4D9" />
+  <rect x="44" y="140" width="232" height="14" fill="#EAE4D9" />
+  <text x="60" y="142" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#585249">01  RAW HOST INPUTS</text>
+
+  <rect x="60" y="170" width="200" height="48" rx="8" fill="#F2EFE9" stroke="#D8D1C4" />
+  <text x="72" y="191" font-family="'Manrope', system-ui, sans-serif" font-size="13" font-weight="700" fill="#181715">SKILL.md Playbooks</text>
+  <text x="72" y="208" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" fill="#787166">Multi-KB Markdown docs</text>
+
+  <rect x="60" y="229" width="200" height="48" rx="8" fill="#F2EFE9" stroke="#D8D1C4" />
+  <text x="72" y="250" font-family="'Manrope', system-ui, sans-serif" font-size="13" font-weight="700" fill="#181715">Tool JSON Schemas</text>
+  <text x="72" y="267" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" fill="#787166">Verbose properties + enums</text>
+
+  <rect x="60" y="288" width="200" height="48" rx="8" fill="#E0EFE9" stroke="#0C6B4E" stroke-opacity="0.3" />
+  <text x="72" y="309" font-family="'Manrope', system-ui, sans-serif" font-size="13" font-weight="700" fill="#0C6B4E">User Task Intent</text>
+  <text x="72" y="326" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" fill="#0C6B4E">Deterministic scope query</text>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M 276 238 L 320 238" stroke="#0C6B4E" stroke-width="2.2" fill="none" marker-end="url(#arrowEmerald)" />
+
+  <!-- Stage 2: Capsule Compiler -->
+  <g filter="url(#cardShadow)">
+    <rect x="326" y="120" width="272" height="236" rx="13" fill="#FAF8F4" stroke="#0C6B4E" stroke-width="1.8" />
+  </g>
+  <rect x="326" y="120" width="272" height="34" rx="13" fill="#0C6B4E" />
+  <rect x="326" y="140" width="272" height="14" fill="#0C6B4E" />
+  <text x="342" y="142" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#FAF8F4">02  CAPSULE COMPILER</text>
+
+  <text x="342" y="176" font-family="'Manrope', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#181715">AST Skill Micro-Slicer</text>
+  <text x="342" y="194" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" fill="#585249">skill://&lt;id&gt;#&lt;slug&gt; (&lt;= 350 tok)</text>
+  <text x="342" y="211" font-family="'Manrope', system-ui, sans-serif" font-size="11.2" fill="#787166">Fence-aware heading split + ranking</text>
+
+  <line x1="342" y1="224" x2="582" y2="224" stroke="#D8D1C4" stroke-width="1" />
+
+  <text x="342" y="246" font-family="'Manrope', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#181715">Compact TS Signature Emitter</text>
+  <rect x="342" y="256" width="240" height="44" rx="7" fill="#181715" />
+  <text x="352" y="274" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" fill="#E0EFE9">deploy_release({env, service})</text>
+  <text x="352" y="291" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" fill="#89D9B8">/* EXTERNAL_ACTUATION */</text>
+
+  <rect x="342" y="310" width="240" height="28" rx="6" fill="#E0EFE9" />
+  <text x="462" y="328" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#0C6B4E">~70% to 83% Schema Compression</text>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M 598 238 L 642 238" stroke="#0C6B4E" stroke-width="2.2" fill="none" marker-end="url(#arrowEmerald)" />
+
+  <!-- Stage 3: Kahn Parallel-Wave DAG + Saga -->
+  <g filter="url(#cardShadow)">
+    <rect x="648" y="120" width="508" height="236" rx="13" fill="#FAF8F4" stroke="#0C6B4E" stroke-width="1.8" />
+  </g>
+  <rect x="648" y="120" width="508" height="34" rx="13" fill="#181715" />
+  <rect x="648" y="140" width="508" height="14" fill="#181715" />
+  <text x="664" y="142" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#FAF8F4">03  SYSTEMS.INCEPTIONENGINE/WAVE-DAG  (SINGLE DISPATCH)</text>
+
+  <!-- Wave 0 -->
+  <text x="666" y="174" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#787166">WAVE 0 (PARALLEL)</text>
+  <rect x="666" y="182" width="136" height="44" rx="8" fill="#E0EFE9" stroke="#0C6B4E" />
+  <text x="734" y="201" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#0C6B4E">digest</text>
+  <text x="734" y="217" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.5" fill="#585249">PURE_READ (memo)</text>
+
+  <rect x="666" y="238" width="136" height="44" rx="8" fill="#E0EFE9" stroke="#0C6B4E" />
+  <text x="734" y="257" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#0C6B4E">health</text>
+  <text x="734" y="273" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.5" fill="#585249">PURE_READ (memo)</text>
+
+  <!-- Arrows Wave 0 -> Wave 1 -->
+  <path d="M 802 204 C 824 204, 824 232, 846 232" stroke="#0C6B4E" stroke-width="1.8" fill="none" marker-end="url(#arrowEmerald)" />
+  <path d="M 802 260 C 824 260, 824 232, 846 232" stroke="#0C6B4E" stroke-width="1.8" fill="none" marker-end="url(#arrowEmerald)" />
+
+  <!-- Wave 1 -->
+  <text x="852" y="174" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#787166">WAVE 1 ($node)</text>
+  <rect x="852" y="202" width="136" height="60" rx="8" fill="#FAF8F4" stroke="#0C6B4E" stroke-width="1.5" />
+  <text x="920" y="222" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#181715">deploy</text>
+  <text x="920" y="239" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.2" fill="#585249">$node.digest.digest</text>
+  <text x="920" y="253" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.2" fill="#0C6B4E">expectedFields OK</text>
+
+  <!-- Arrow Wave 1 -> Wave 2 -->
+  <path d="M 988 232 L 1018 232" stroke="#0C6B4E" stroke-width="1.8" fill="none" marker-end="url(#arrowEmerald)" />
+
+  <!-- Wave 2 -->
+  <text x="1024" y="174" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#787166">WAVE 2</text>
+  <rect x="1024" y="202" width="114" height="60" rx="8" fill="#FAF8F4" stroke="#585249" stroke-width="1.5" />
+  <text x="1081" y="222" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#181715">audit</text>
+  <text x="1081" y="239" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.2" fill="#585249">$node.deploy</text>
+  <text x="1081" y="253" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.2" fill="#787166">.releaseId</text>
+
+  <!-- Saga Rollback Rail -->
+  <path d="M 920 262 L 920 296" stroke="#9E3A24" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arrowEmber)" />
+  <rect x="666" y="302" width="472" height="38" rx="8" fill="#F7E7E3" stroke="#9E3A24" stroke-opacity="0.45" />
+  <text x="902" y="325" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#9E3A24">SAGA ROLLBACK: Unwind completed steps in reverse wave order ($result)</text>
+
+  <!-- Downward Routing from Wave DAG to Claim-Check Vault -->
+  <path d="M 902 356 L 902 392" stroke="#0C6B4E" stroke-width="2.2" fill="none" marker-end="url(#arrowEmerald)" />
+  <rect x="822" y="362" width="160" height="22" rx="11" fill="#FAF8F4" stroke="#0C6B4E" />
+  <text x="902" y="377" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#0C6B4E">payload &gt; 4,096 B?</text>
+
+  <!-- Bottom Left: 100-Point Purity Linter -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="398" width="554" height="196" rx="13" fill="#FAF8F4" stroke="#D8D1C4" stroke-width="1.5" />
+  </g>
+  <rect x="44" y="398" width="554" height="34" rx="13" fill="#EAE4D9" />
+  <rect x="44" y="418" width="554" height="14" fill="#EAE4D9" />
+  <text x="60" y="420" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#585249">04  HOST-ORCHESTRATION PURITY LINTER (100-POINT RUBRIC)</text>
+
+  <!-- 5 Rubric Bars (wide clean gaps, zero overlap) -->
+  <g font-family="'Manrope', system-ui, sans-serif" font-size="11.5" fill="#181715">
+    <text x="62" y="458" font-weight="600">Atomic Primitive Purity</text>
+    <text x="292" y="458" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#0C6B4E">25 pts</text>
+    <rect x="62" y="466" width="230" height="7" rx="3.5" fill="#E0EFE9" />
+    <rect x="62" y="466" width="230" height="7" rx="3.5" fill="#0C6B4E" />
+
+    <text x="62" y="498" font-weight="600">Token Budget (&lt;= 450)</text>
+    <text x="292" y="498" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#0C6B4E">20 pts</text>
+    <rect x="62" y="506" width="230" height="7" rx="3.5" fill="#E0EFE9" />
+    <rect x="62" y="506" width="184" height="7" rx="3.5" fill="#0C6B4E" />
+
+    <text x="62" y="538" font-weight="600">Behavioral Annotations</text>
+    <text x="292" y="538" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#0C6B4E">20 pts</text>
+    <rect x="62" y="546" width="230" height="7" rx="3.5" fill="#E0EFE9" />
+    <rect x="62" y="546" width="184" height="7" rx="3.5" fill="#0C6B4E" />
+
+    <text x="322" y="458" font-weight="600">Output Contract Clarity</text>
+    <text x="580" y="458" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#0C6B4E">15 pts</text>
+    <rect x="322" y="466" width="258" height="7" rx="3.5" fill="#E0EFE9" />
+    <rect x="322" y="466" width="194" height="7" rx="3.5" fill="#0C6B4E" />
+
+    <text x="322" y="498" font-weight="600">Secret-Free Hygiene</text>
+    <text x="580" y="498" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#0C6B4E">20 pts</text>
+    <rect x="322" y="506" width="258" height="7" rx="3.5" fill="#E0EFE9" />
+    <rect x="322" y="506" width="258" height="7" rx="3.5" fill="#0C6B4E" />
+  </g>
+
+  <rect x="322" y="528" width="258" height="46" rx="8" fill="#E0EFE9" stroke="#0C6B4E" stroke-opacity="0.35" />
+  <text x="451" y="548" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#0C6B4E">GRADE A+ (95-100) GATE</text>
+  <text x="451" y="564" text-anchor="middle" font-family="'Manrope', system-ui, sans-serif" font-size="10.5" fill="#585249">Flags god-tools, bloat &amp; credential args</text>
+
+  <!-- Bottom Right: 4 KB Claim-Check Vault -->
+  <g filter="url(#cardShadow)">
+    <rect x="648" y="398" width="508" height="196" rx="13" fill="#FAF8F4" stroke="#0C6B4E" stroke-width="1.8" />
+  </g>
+  <rect x="648" y="398" width="508" height="34" rx="13" fill="#0C6B4E" />
+  <rect x="648" y="418" width="508" height="14" fill="#0C6B4E" />
+  <text x="664" y="420" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#FAF8F4">05  SYSTEMS.INCEPTIONENGINE/CLAIM-CHECK  (4,096-BYTE SPILL)</text>
+
+  <rect x="666" y="446" width="218" height="64" rx="8" fill="#F2EFE9" stroke="#D8D1C4" />
+  <text x="678" y="466" font-family="'Manrope', system-ui, sans-serif" font-size="12" font-weight="700" fill="#181715">Content-Addressed Vault</text>
+  <text x="678" y="483" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" fill="#585249">SHA-256 canonical JSON</text>
+  <text x="678" y="499" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" fill="#0C6B4E">63.8 KB -&gt; 307 B handle</text>
+
+  <path d="M 884 478 L 914 478" stroke="#0C6B4E" stroke-width="1.8" fill="none" marker-end="url(#arrowEmerald)" />
+
+  <rect x="920" y="446" width="218" height="64" rx="8" fill="#181715" />
+  <text x="932" y="464" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.8" fill="#89D9B8">{"_claimCheck": true,</text>
+  <text x="932" y="480" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.8" fill="#FAF8F4"> "uri": "mcp3://handle/a8c...",</text>
+  <text x="932" y="496" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.8" fill="#D8D1C4"> "bytes": 63823, "summary":...}</text>
+
+  <rect x="666" y="524" width="472" height="52" rx="8" fill="#E0EFE9" stroke="#0C6B4E" stroke-opacity="0.3" />
+  <text x="678" y="545" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#0C6B4E">read_handle(uri, path="records[0].metadata", offset=0, limit=20)</text>
+  <text x="678" y="563" font-family="'Manrope', system-ui, sans-serif" font-size="10.5" fill="#585249">Downstream nodes bind $handle:mcp3://handle/&lt;sha256&gt;#path in RAM (-99.5%)</text>
+
+  <!-- Footer Attribution -->
+  <text x="44" y="646" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" fill="#585249">Inception Engine Systems  |  github.com/Inception-Engine-Systems/mcp-capsules  |  Apache-2.0</text>
+  <text x="1156" y="646" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" fill="#787166">Python 3.10+ &amp; TypeScript / Node.js 20+</text>
+</svg>
