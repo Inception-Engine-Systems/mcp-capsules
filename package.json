@@ -1,6 +1,6 @@
 {
   "name": "@inception-engine-systems/mcp-capsules",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency SDK for compiled MCP Capability Capsules, Kahn parallel-wave Saga DAGs, 4 KB Claim-Check handles, and 100-point schema purity linting.",
   "type": "module",
   "main": "./src/index.mjs",

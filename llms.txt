@@ -5,6 +5,7 @@
 - Repository: https://github.com/Inception-Engine-Systems/mcp-capsules
 - Interactive Workbench: https://inception-engine-systems.github.io/mcp-capsules/
 - Architecture Essay: https://inception-engine-systems.github.io/mcp-capsules/article.html
+- Medium Showcase Article: https://medium.com/@jaharoni/beyond-serial-tool-ping-pong-why-we-built-mcp-capsules-for-compiled-skills-parallel-wave-dags-ee8366fcd93a
 - Organization: https://inceptionengine.systems
 - Author: https://justinaharoni.com
 - License: Apache-2.0

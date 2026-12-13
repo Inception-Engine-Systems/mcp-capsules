@@ -6,7 +6,7 @@ Zero external dependencies for both **Python 3.10+** and **TypeScript / Node.js 
 
 - **Specification**: [SEP-CAPSULES-DAGS-CLAIMCHECK.md](specs/SEP-CAPSULES-DAGS-CLAIMCHECK.md) (`systems.inceptionengine/*`)
 - **Interactive Workbench**: [https://inception-engine-systems.github.io/mcp-capsules/](https://inception-engine-systems.github.io/mcp-capsules/)
-- **Architecture Essay**: [Beyond Serial Tool Ping-Pong: Compiled MCP Capability Capsules, Wave DAGs & 4 KB Claim-Check Handles](https://inception-engine-systems.github.io/mcp-capsules/article.html)
+- **Architecture Essay**: [Web Canonical Edition](https://inception-engine-systems.github.io/mcp-capsules/article.html) · [Medium Showcase Article](https://medium.com/@jaharoni/beyond-serial-tool-ping-pong-why-we-built-mcp-capsules-for-compiled-skills-parallel-wave-dags-ee8366fcd93a)
 - **Organization**: [Inception Engine Systems](https://github.com/Inception-Engine-Systems) · [inceptionengine.systems](https://inceptionengine.systems)
 - **Author**: [Justin Aharoni](https://justinaharoni.com)
 

@@ -5,6 +5,13 @@ All notable changes to `mcp-capsules` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-13
+
+### Added
+- Canonical architecture essay (`docs/article.html`) with bespoke vector/PNG architecture diagrams (`docs/hero-architecture.svg`, `docs/hero-architecture.png`).
+- Cross-links across `README.md`, `llms.txt`, `docs/index.html`, and `docs/article.html` connecting the interactive workbench, web canonical edition, and live Medium publication.
+- Normalized canonical Apache-2.0 `LICENSE` text for deterministic SPDX detection.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added
