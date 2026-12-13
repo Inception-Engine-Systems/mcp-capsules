@@ -5,6 +5,11 @@ All notable changes to `mcp-capsules` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-13
+
+### Added
+- Conformance vector suites for SEP-3635 Claim-Check Handle projection/slicing (`conformance/sep3635_claim_check_vectors.py`) and SEP-2640 AST Skills Capsule slicing & effect classification (`conformance/sep2640_skills_capsule_vectors.py`), covered by `tests/test_conformance_vectors.py`.
+
 ## [1.0.1] - 2026-12-13
 
 ### Added
