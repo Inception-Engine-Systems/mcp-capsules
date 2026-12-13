@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP Capsules — Interactive Protocol Workbench | Inception Engine Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-limestone: #F2EFE9;
+      --surface-stone: #FAF8F4;
+      --surface-recessed: #EAE4D9;
+      --ink-primary: #1B1917;
+      --ink-secondary: #585249;
+      --ink-subtle: #787166;
+      --emerald-core: #0C6B4E;
+      --emerald-bright: #128562;
+      --emerald-tint: #E0EFE9;
+      --ember-warn: #9E3A24;
+      --ember-tint: #F7E7E3;
+      --hairline: #D8D1C4;
+      --hairline-strong: #BFB6A6;
+      --radius-sm: 8px;
+      --radius-md: 13px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-limestone);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .studio-shell {
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(12, 107, 78, 0.06), transparent 42%),
+        radial-gradient(circle at 88% 84%, rgba(158, 58, 36, 0.045), transparent 40%);
+    }
+
+    .studio-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 13px;
+      padding: 13px 21px;
+      background: rgba(250, 248, 244, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+      min-width: 0;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-mark {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--emerald-core);
+      color: #FAF8F4;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-stone);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 180ms var(--ease-studio), background-color 180ms var(--ease-studio), border-color 180ms var(--ease-studio);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--emerald-core);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--emerald-core);
+      color: #FAF8F4;
+      border-color: var(--emerald-core);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-bright);
+      border-color: var(--emerald-bright);
+    }
+
+    .btn-ghost {
+      background: transparent;
+    }
+
+    .mobile-tabs {
+      display: none;
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      gap: 8px;
+      background: var(--surface-recessed);
+      border-bottom: 1px solid var(--hairline);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-studio), color 160ms var(--ease-studio);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface-stone);
+      color: var(--emerald-core);
+      border-color: var(--hairline-strong);
+    }
+
+    .workspace-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(260px, 0.95fr) minmax(380px, 1.35fr) minmax(290px, 1.05fr);
+      gap: 13px;
+      padding: 13px 21px 21px;
+    }
+
+    .studio-column {
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .panel {
+      background: var(--surface-stone);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(27, 25, 23, 0.04);
+    }
+
+    .panel-grow {
+      flex: 1 1 0;
+    }
+
+    .panel-header {
+      flex: 0 0 auto;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-recessed);
+      color: var(--ink-secondary);
+      border: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    .panel-pill.emerald {
+      background: var(--emerald-tint);
+      color: var(--emerald-core);
+      border-color: rgba(12, 107, 78, 0.28);
+    }
+
+    .panel-pill.ember {
+      background: var(--ember-tint);
+      color: var(--ember-warn);
+      border-color: rgba(158, 58, 36, 0.28);
+    }
+
+    .panel-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      transition: border-color 150ms var(--ease-studio);
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus {
+      outline: 2px solid rgba(12, 107, 78, 0.22);
+      border-color: var(--emerald-core);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-recessed);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald-core), var(--emerald-bright));
+      transition: width 240ms var(--ease-studio);
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-chip {
+      flex: 1 1 95px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-limestone);
+      border: 1px solid var(--hairline);
+    }
+
+    .stat-chip .k {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-subtle);
+    }
+
+    .stat-chip .v {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .code-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #EFECE4;
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink-primary);
+    }
+
+    .dag-stage {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      background: linear-gradient(180deg, #FBF9F5 0%, #EFEBE2 100%);
+      padding: 13px;
+      position: relative;
+    }
+
+    .dag-svg {
+      width: 100%;
+      height: 170px;
+      display: block;
+    }
+
+    .edge-flow {
+      stroke: var(--emerald-core);
+      stroke-width: 2;
+      fill: none;
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.8s linear infinite;
+    }
+
+    .edge-rollback {
+      stroke: var(--ember-warn);
+      stroke-width: 2.2;
+      fill: none;
+      stroke-dasharray: 5 4;
+      animation: flowDashReverse 1.2s linear infinite;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    @keyframes flowDashReverse {
+      to { stroke-dashoffset: 18; }
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 13px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-limestone);
+      border: 1px solid var(--hairline);
+    }
+
+    .toggle-row label {
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--ember-warn);
+      cursor: pointer;
+    }
+
+    .trace-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .trace-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+
+    .trace-item.rollback {
+      border-color: rgba(158, 58, 36, 0.35);
+      background: var(--ember-tint);
+      color: var(--ember-warn);
+    }
+
+    .empty-banner {
+      padding: 13px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--hairline-strong);
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .inline-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .inline-controls > * {
+      min-width: 0;
+    }
+
+    .finding-item {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--ember-tint);
+      color: var(--ember-warn);
+      border: 1px solid rgba(158, 58, 36, 0.25);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .edge-flow, .edge-rollback {
+        animation: none;
+      }
+      .btn, .meter-fill {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .mobile-tabs {
+        display: flex;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        padding: 13px;
+      }
+      .studio-column {
+        display: none;
+      }
+      .studio-column.mobile-active {
+        display: flex;
+      }
+      .panel.mobile-hidden {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .studio-header {
+        padding: 8px 13px;
+      }
+      .brand-subtitle {
+        display: none;
+      }
+      .btn-repo-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="studio-header">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">M3</div>
+        <div class="brand-titles">
+          <h1>MCP Capsules Workbench</h1>
+          <p class="brand-subtitle">Capability Capsules, Wave DAGs, Claim-Check Handles &amp; Schema Purity</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="loadSampleBtn" class="btn btn-primary" type="button">Load Sample Workflow</button>
+        <a class="btn btn-ghost" href="https://github.com/Inception-Engine-Systems/mcp-capsules" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span><span class="btn-repo-label">Repository</span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="Workbench Stations">
+      <button class="tab-btn" role="tab" aria-selected="true" data-mobile-tab="capsules" type="button">Capsules</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mobile-tab="dag" type="button">Wave DAG</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mobile-tab="claim" type="button">Claim-Check</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mobile-tab="lint" type="button">Schema Lint</button>
+    </nav>
+
+    <main class="workspace-grid">
+      <!-- Column 1: Skill & Schema Capsule Compressor -->
+      <section class="studio-column mobile-active" data-col="capsules">
+        <article class="panel panel-grow" data-panel="capsules">
+          <div class="panel-header">
+            <h2 class="panel-title">Skill &amp; Schema Capsule Compiler</h2>
+            <span id="capsuleSavingsPill" class="panel-pill emerald">0% saved</span>
+          </div>
+          <div class="panel-body">
+            <div id="capsuleEmptyBanner" class="empty-banner">
+              Start from a clean slate: type a task intent, Markdown playbook, or tool JSON below, or click <strong>Load Sample Workflow</strong> to inspect a full multi-tool bundle.
+            </div>
+            <div>
+              <label class="field-label" for="intentInput">Task Intent</label>
+              <input id="intentInput" type="text" placeholder="e.g., build release bundle and deploy to staging">
+            </div>
+            <div>
+              <label class="field-label" for="skillInput">Markdown Skill Playbook</label>
+              <textarea id="skillInput" placeholder="## Rollout&#10;Verify artifact digests before deployment..."></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="toolsInput">Tool JSON Array</label>
+              <textarea id="toolsInput" placeholder='[{"name":"get_status","description":"Returns health.","inputSchema":{"type":"object","properties":{"service":{"type":"string"}},"required":["service"]}}]'></textarea>
+            </div>
+            <div>
+              <div class="stat-row">
+                <div class="stat-chip"><span class="k">Raw Schema Tokens</span><span id="rawTokVal" class="v">0</span></div>
+                <div class="stat-chip"><span class="k">Compact Tokens</span><span id="compactTokVal" class="v">0</span></div>
+                <div class="stat-chip"><span class="k">AST Slices (&le;350)</span><span id="sliceCountVal" class="v">0</span></div>
+              </div>
+              <div class="meter-track" style="margin-top: 8px;">
+                <div id="savingsMeterFill" class="meter-fill"></div>
+              </div>
+            </div>
+            <div id="capsuleOutputBox" class="code-box">Compact TypeScript signatures will appear here.</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Column 2: Parallel Wave & Saga Rollback Simulator -->
+      <section class="studio-column" data-col="dag">
+        <article class="panel panel-grow" data-panel="dag">
+          <div class="panel-header">
+            <h2 class="panel-title">Parallel Wave &amp; Saga Rollback Simulator</h2>
+            <span id="dagStatusPill" class="panel-pill">idle</span>
+          </div>
+          <div class="panel-body">
+            <div class="dag-stage">
+              <svg id="dagSvg" class="dag-svg" viewBox="0 0 520 170" role="img" aria-label="Topological wave execution graph"></svg>
+            </div>
+            <div class="toggle-row">
+              <label for="failStep3Toggle">Simulate Step 3 Failure (trigger Saga reverse rollback)</label>
+              <input id="failStep3Toggle" type="checkbox">
+            </div>
+            <div class="inline-controls">
+              <button id="runDagBtn" class="btn" type="button">Execute Wave DAG</button>
+              <span id="waveSummaryText" style="font-size: 12px; color: var(--ink-secondary);">Kahn parallel scheduler ready</span>
+            </div>
+            <div>
+              <label class="field-label" for="dagJsonInput">Editable DAG Nodes JSON</label>
+              <textarea id="dagJsonInput" placeholder='[{"id":"build","toolName":"build_bundle","arguments":{}}]'></textarea>
+            </div>
+            <div id="dagTraceList" class="trace-list"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Column 3: 4 KB Claim-Check Slicer & 100-Point Schema Linter -->
+      <section class="studio-column" data-col="right">
+        <article class="panel panel-grow" data-panel="claim">
+          <div class="panel-header">
+            <h2 class="panel-title">4 KB Claim-Check Handle Slicer</h2>
+            <span id="claimPill" class="panel-pill">0 B</span>
+          </div>
+          <div class="panel-body">
+            <div>
+              <label class="field-label" for="claimPayloadInput">Payload JSON (&gt; 4,096 B auto-spills)</label>
+              <textarea id="claimPayloadInput" placeholder='{"records": [...]}'></textarea>
+            </div>
+            <div class="inline-controls">
+              <div style="flex: 2 1 120px;">
+                <label class="field-label" for="claimPathInput">Dot Path</label>
+                <input id="claimPathInput" type="text" placeholder="records">
+              </div>
+              <div style="flex: 1 1 60px;">
+                <label class="field-label" for="claimOffsetInput">Offset</label>
+                <input id="claimOffsetInput" type="number" min="0" value="0">
+              </div>
+              <div style="flex: 1 1 60px;">
+                <label class="field-label" for="claimLimitInput">Limit</label>
+                <input id="claimLimitInput" type="number" min="1" max="50" value="3">
+              </div>
+            </div>
+            <div id="claimOutputBox" class="code-box">Spill status and paginated slice will render here.</div>
+          </div>
+        </article>
+
+        <article class="panel panel-grow" data-panel="lint">
+          <div class="panel-header">
+            <h2 class="panel-title">100-Point Schema Purity Linter</h2>
+            <span id="lintScorePill" class="panel-pill emerald">-- / 100</span>
+          </div>
+          <div class="panel-body">
+            <div>
+              <label class="field-label" for="lintToolInput">Single Tool JSON Schema</label>
+              <textarea id="lintToolInput" placeholder='{"name":"get_health","description":"Returns health.","annotations":{"readOnlyHint":true,"idempotentHint":true,"destructiveHint":false,"openWorldHint":false},"inputSchema":{"type":"object","properties":{"id":{"type":"string"}}}}'></textarea>
+            </div>
+            <div id="lintBreakdownBox" class="stat-row"></div>
+            <div id="lintFindingsList" class="trace-list"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SAMPLE_SKILL = `---
+name: release-ops
+description: Safe staged deployments and health verification.
+---
+
+## Build Artifact
+Compile an immutable artifact bundle and capture its SHA-256 digest before staging.
+
+## Canary Rollout
+Deploy to staging first, pass smoke verification, and keep compensating rollback handlers attached.`;
+
+      const SAMPLE_TOOLS = [
+        {
+          name: "build_bundle",
+          description: "Compiles release artifacts and returns bundle digest and size metadata.",
+          annotations: { readOnlyHint: false, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+          outputSchema: { type: "object", properties: { digest: { type: "string" } } },
+          inputSchema: {
+            type: "object",
+            properties: {
+              serviceName: { type: "string", description: "Target service name registered in catalog." },
+              targetArch: { type: "string", enum: ["linux-arm64", "linux-amd64"], description: "Build architecture." },
+              cleanCache: { type: "boolean", description: "Bypass incremental layer cache." }
+            },
+            required: ["serviceName", "targetArch"]
+          }
+        },
+        {
+          name: "fetch_config",
+          description: "Returns runtime configuration keys for the target deployment environment.",
+          annotations: { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false },
+          outputSchema: { type: "object", properties: { region: { type: "string" } } },
+          inputSchema: {
+            type: "object",
+            properties: {
+              environment: { type: "string", enum: ["dev", "staging", "production"], description: "Deployment environment." }
+            },
+            required: ["environment"]
+          }
+        },
+        {
+          name: "deploy_release",
+          description: "Deploys an artifact digest using environment config and returns releaseId.",
+          annotations: { readOnlyHint: false, idempotentHint: false, destructiveHint: false, openWorldHint: true },
+          outputSchema: { type: "object", properties: { releaseId: { type: "string" } } },
+          inputSchema: {
+            type: "object",
+            properties: {
+              digest: { type: "string", description: "Immutable SHA-256 artifact digest." },
+              environment: { type: "string", enum: ["staging", "production"], description: "Target environment." }
+            },
+            required: ["digest", "environment"]
+          }
+        }
+      ];
+
+      const SAMPLE_DAG = [
+        {
+          id: "build",
+          toolName: "build_bundle",
+          arguments: { serviceName: "checkout-api", targetArch: "linux-arm64" },
+          compensate: { toolName: "purge_bundle", arguments: { digest: "$result.digest" } }
+        },
+        {
+          id: "config",
+          toolName: "fetch_config",
+          readOnly: true,
+          arguments: { environment: "staging" }
+        },
+        {
+          id: "deploy",
+          toolName: "deploy_release",
+          arguments: { digest: "$node.build.digest", region: "$node.config.region" },
+          expectedFields: ["releaseId"],
+          compensate: { toolName: "rollback_release", arguments: { releaseId: "$result.releaseId" } }
+        },
+        {
+          id: "verify",
+          toolName: "verify_health",
+          dependsOn: ["deploy"],
+          arguments: { releaseId: "$node.deploy.releaseId" },
+          expectedFields: ["certificateId"]
+        }
+      ];
+
+      const state = { activePreset: "none" };
+
+      const els = {
+        loadSampleBtn: document.getElementById("loadSampleBtn"),
+        intentInput: document.getElementById("intentInput"),
+        skillInput: document.getElementById("skillInput"),
+        toolsInput: document.getElementById("toolsInput"),
+        capsuleEmptyBanner: document.getElementById("capsuleEmptyBanner"),
+        capsuleSavingsPill: document.getElementById("capsuleSavingsPill"),
+        rawTokVal: document.getElementById("rawTokVal"),
+        compactTokVal: document.getElementById("compactTokVal"),
+        sliceCountVal: document.getElementById("sliceCountVal"),
+        savingsMeterFill: document.getElementById("savingsMeterFill"),
+        capsuleOutputBox: document.getElementById("capsuleOutputBox"),
+        dagSvg: document.getElementById("dagSvg"),
+        failStep3Toggle: document.getElementById("failStep3Toggle"),
+        runDagBtn: document.getElementById("runDagBtn"),
+        dagStatusPill: document.getElementById("dagStatusPill"),
+        waveSummaryText: document.getElementById("waveSummaryText"),
+        dagJsonInput: document.getElementById("dagJsonInput"),
+        dagTraceList: document.getElementById("dagTraceList"),
+        claimPayloadInput: document.getElementById("claimPayloadInput"),
+        claimPathInput: document.getElementById("claimPathInput"),
+        claimOffsetInput: document.getElementById("claimOffsetInput"),
+        claimLimitInput: document.getElementById("claimLimitInput"),
+        claimPill: document.getElementById("claimPill"),
+        claimOutputBox: document.getElementById("claimOutputBox"),
+        lintToolInput: document.getElementById("lintToolInput"),
+        lintScorePill: document.getElementById("lintScorePill"),
+        lintBreakdownBox: document.getElementById("lintBreakdownBox"),
+        lintFindingsList: document.getElementById("lintFindingsList")
+      };
+
+      function estTokens(text) {
+        if (!text) return 0;
+        return Math.max(1, Math.ceil(String(text).length / 4));
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fnvHex64(str) {
+        let h1 = 0x811c9dc5;
+        let h2 = 0x9e3779b9;
+        for (let i = 0; i < str.length; i += 1) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b) >>> 0;
+        }
+        return (h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0")).repeat(4);
+      }
+
+      function classifyEffect(name, desc, ann) {
+        const l = String(name || "").toLowerCase();
+        if (ann && ann.readOnlyHint === true) return "PURE_READ";
+        if (/^(get_|list_|fetch_|read_|check_|audit_)/.test(l)) return "PURE_READ";
+        if (/(deploy|publish|send_|delete_|purge|rollback)/.test(l)) return "EXTERNAL_ACTUATION";
+        if (/(draft|plan|simulate|lint|compile)/.test(l)) return "EPHEMERAL_STAGE";
+        if (ann && ann.idempotentHint === true) return "IDEMPOTENT_WRITE";
+        return "STATEFUL_MUTATION";
+      }
+
+      function compactSig(tool) {
+        const schema = tool.inputSchema || tool.parameters || {};
+        const props = schema.properties || {};
+        const req = new Set(Array.isArray(schema.required) ? schema.required : []);
+        const keys = Object.keys(props).sort((a, b) => (req.has(a) ? 0 : 1) - (req.has(b) ? 0 : 1) || a.localeCompare(b));
+        const parts = keys.slice(0, 10).map((k) => {
+          const s = props[k] || {};
+          const t = Array.isArray(s.enum) && s.enum.length <= 6
+            ? s.enum.map((v) => JSON.stringify(v)).join("|")
+            : (s.type === "integer" ? "number" : (s.type || "unknown"));
+          return `${k}${req.has(k) ? "" : "?"}: ${t}`;
+        });
+        const eff = classifyEffect(tool.name, tool.description, tool.annotations);
+        return `${tool.name || "tool"}({${parts.join(", ")}}) /* ${eff} */`;
+      }
+
+      function sliceMarkdown(md) {
+        const text = String(md || "").trim();
+        if (!text) return [];
+        const lines = text.split(/\r?\n/);
+        const sections = [];
+        let heading = "Overview";
+        let buf = [];
+        let inFence = false;
+        for (const line of lines) {
+          if (line.trim().startsWith("```")) inFence = !inFence;
+          if (!inFence && /^#{1,3}\s+\S+/.test(line)) {
+            if (buf.some((x) => x.trim())) sections.push({ heading, content: buf.join("\n").trim() });
+            heading = line.replace(/^#{1,3}\s+/, "").trim();
+            buf = [];
+          } else {
+            buf.push(line);
+          }
+        }
+        if (buf.some((x) => x.trim())) sections.push({ heading, content: buf.join("\n").trim() });
+        return sections.map((s) => ({
+          heading: s.heading,
+          tokens: Math.min(350, estTokens(s.content))
+        }));
+      }
+
+      function updateCapsule() {
+        const intent = els.intentInput.value.trim();
+        const skill = els.skillInput.value;
+        const toolsRaw = els.toolsInput.value.trim();
+
+        els.capsuleEmptyBanner.style.display = (state.activePreset === "none" && !intent && !skill && !toolsRaw) ? "block" : "none";
+
+        const slices = sliceMarkdown(skill);
+        els.sliceCountVal.textContent = String(slices.length);
+
+        let tools = [];
+        try {
+          const parsed = toolsRaw ? JSON.parse(toolsRaw) : [];
+          tools = Array.isArray(parsed) ? parsed : [parsed];
+        } catch {
+          els.capsuleOutputBox.textContent = "Invalid JSON in Tool JSON Array.";
+          return;
+        }
+
+        if (tools.length === 0) {
+          els.rawTokVal.textContent = "0";
+          els.compactTokVal.textContent = "0";
+          els.capsuleSavingsPill.textContent = "0% saved";
+          els.savingsMeterFill.style.width = "0%";
+          els.capsuleOutputBox.textContent = slices.length
+            ? `Sliced ${slices.length} playbook section(s) <= 350 tokens.`
+            : "Compact TypeScript signatures will appear here.";
+          return;
+        }
+
+        let rawTok = 0;
+        let compactTok = 0;
+        const sigLines = [];
+        for (const t of tools) {
+          rawTok += estTokens(JSON.stringify(t));
+          const sig = compactSig(t);
+          compactTok += estTokens(`${sig} ${(t.description || "").slice(0, 140)}`);
+          sigLines.push(sig);
+        }
+        const pct = rawTok > 0 ? Math.max(0, Math.round(((rawTok - compactTok) / rawTok) * 1000) / 10) : 0;
+        els.rawTokVal.textContent = String(rawTok);
+        els.compactTokVal.textContent = String(compactTok);
+        els.capsuleSavingsPill.textContent = `${pct}% saved`;
+        els.savingsMeterFill.style.width = `${Math.min(100, pct)}%`;
+        els.capsuleOutputBox.textContent = sigLines.join("\n");
+      }
+
+      function computeWaves(nodes) {
+        const byId = new Map();
+        for (const n of nodes) byId.set(n.id, n);
+        const deps = new Map();
+        const dependents = new Map([...byId.keys()].map((id) => [id, []]));
+        const deg = new Map();
+        for (const n of nodes) {
+          const d = new Set(Array.isArray(n.dependsOn) ? n.dependsOn : []);
+          const matches = JSON.stringify(n.arguments || {}).match(/\$node\.([A-Za-z0-9_-]+)/g) || [];
+          for (const m of matches) d.add(m.slice(6));
+          deps.set(n.id, [...d]);
+          deg.set(n.id, d.size);
+          for (const parent of d) {
+            if (dependents.has(parent)) dependents.get(parent).push(n.id);
+          }
+        }
+        let ready = [...deg.entries()].filter(([, v]) => v === 0).map(([k]) => k).sort();
+        const waves = [];
+        while (ready.length) {
+          waves.push(ready.map((id) => byId.get(id)));
+          const next = [];
+          for (const id of ready) {
+            for (const ch of dependents.get(id) || []) {
+              deg.set(ch, deg.get(ch) - 1);
+              if (deg.get(ch) === 0) next.push(ch);
+            }
+          }
+          ready = next.sort();
+        }
+        return { waves, deps };
+      }
+
+      function renderDagSvg(waves, deps, statusMap, isRollback) {
+        const svg = els.dagSvg;
+        if (!waves.length) {
+          svg.innerHTML = `<text x="260" y="88" text-anchor="middle" fill="#787166" font-family="Manrope, sans-serif" font-size="13">No DAG loaded yet. Click "Load Sample Workflow" or edit JSON below.</text>`;
+          return;
+        }
+        const width = 520;
+        const height = 170;
+        const colStep = width / (waves.length + 0.4);
+        const coords = new Map();
+
+        waves.forEach((wave, wi) => {
+          const x = Math.round(45 + wi * colStep);
+          const rowStep = height / (wave.length + 1);
+          wave.forEach((node, ni) => {
+            const y = Math.round((ni + 1) * rowStep);
+            coords.set(node.id, { x, y, node });
+          });
+        });
+
+        let edgesHtml = "";
+        for (const [id, parentIds] of deps.entries()) {
+          const target = coords.get(id);
+          if (!target) continue;
+          for (const pid of parentIds) {
+            const src = coords.get(pid);
+            if (!src) continue;
+            const mx = Math.round((src.x + target.x) / 2);
+            const cls = isRollback ? "edge-rollback" : "edge-flow";
+            edgesHtml += `<path class="${cls}" d="M ${src.x + 42} ${src.y} C ${mx} ${src.y}, ${mx} ${target.y}, ${target.x - 42} ${target.y}" />`;
+          }
+        }
+
+        let nodesHtml = "";
+        for (const [id, pos] of coords.entries()) {
+          const st = statusMap.get(id) || "pending";
+          let fill = "#FAF8F4";
+          let stroke = "#BFB6A6";
+          let textColor = "#1B1917";
+          if (st === "completed") {
+            fill = "#E0EFE9";
+            stroke = "#0C6B4E";
+            textColor = "#0C6B4E";
+          } else if (st === "compensated") {
+            fill = "#F7E7E3";
+            stroke = "#9E3A24";
+            textColor = "#9E3A24";
+          } else if (st === "failed") {
+            fill = "#9E3A24";
+            stroke = "#9E3A24";
+            textColor = "#FAF8F4";
+          }
+          nodesHtml += `
+            <g transform="translate(${pos.x - 42}, ${pos.y - 18})">
+              <rect width="84" height="36" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.6" />
+              <text x="42" y="22" text-anchor="middle" fill="${textColor}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">${escapeHtml(id)}</text>
+            </g>`;
+        }
+        svg.innerHTML = edgesHtml + nodesHtml;
+      }
+
+      function runDagSimulation() {
+        const raw = els.dagJsonInput.value.trim();
+        if (!raw) {
+          renderDagSvg([], new Map(), new Map(), false);
+          els.dagStatusPill.textContent = "idle";
+          els.dagStatusPill.className = "panel-pill";
+          els.dagTraceList.innerHTML = "";
+          return;
+        }
+
+        let nodes;
+        try {
+          nodes = JSON.parse(raw);
+          if (!Array.isArray(nodes)) throw new Error("Expected array");
+        } catch {
+          els.dagStatusPill.textContent = "invalid json";
+          els.dagStatusPill.className = "panel-pill ember";
+          return;
+        }
+
+        const { waves, deps } = computeWaves(nodes);
+        const failStep3 = els.failStep3Toggle.checked;
+        const statusMap = new Map();
+        const traceItems = [];
+        const compStack = [];
+        let halted = false;
+        let failedNodeId = null;
+
+        waves.forEach((wave, wi) => {
+          if (halted) return;
+          for (const node of wave) {
+            const shouldFail = failStep3 && (node.id === "verify" || (wi >= 2 && wave.length >= 1));
+            if (shouldFail) {
+              halted = true;
+              failedNodeId = node.id;
+              statusMap.set(node.id, "failed");
+              traceItems.push({ cls: "rollback", label: `Wave ${wi} | ${node.id} (${node.toolName})`, state: "contract failed" });
+              break;
+            }
+            statusMap.set(node.id, "completed");
+            traceItems.push({ cls: "", label: `Wave ${wi} | ${node.id} (${node.toolName})`, state: node.readOnly ? "memoized read" : "ok" });
+            if (node.compensate) compStack.push(node);
+          }
+        });
+
+        if (halted) {
+          for (const node of [...compStack].reverse()) {
+            statusMap.set(node.id, "compensated");
+            traceItems.push({
+              cls: "rollback",
+              label: `Saga rollback | ${node.id} -> ${node.compensate.toolName}`,
+              state: "compensated"
+            });
+          }
+          els.dagStatusPill.textContent = "rolled_back";
+          els.dagStatusPill.className = "panel-pill ember";
+          els.waveSummaryText.textContent = `Halted at "${failedNodeId}" and rolled back ${compStack.length} step(s) in reverse order.`;
+        } else {
+          els.dagStatusPill.textContent = "completed";
+          els.dagStatusPill.className = "panel-pill emerald";
+          els.waveSummaryText.textContent = `${waves.length} wave(s) executed cleanly via zero-copy bindings.`;
+        }
+
+        renderDagSvg(waves, deps, statusMap, halted);
+        els.dagTraceList.innerHTML = traceItems
+          .map((item) => `<div class="trace-item ${item.cls}"><span>${escapeHtml(item.label)}</span><span>${escapeHtml(item.state)}</span></div>`)
+          .join("");
+      }
+
+      function updateClaimCheck() {
+        const raw = els.claimPayloadInput.value.trim();
+        if (!raw) {
+          els.claimPill.textContent = "0 B";
+          els.claimPill.className = "panel-pill";
+          els.claimOutputBox.textContent = "Spill status and paginated slice will render here.";
+          return;
+        }
+        let parsed;
+        try {
+          parsed = JSON.parse(raw);
+        } catch {
+          els.claimOutputBox.textContent = "Invalid JSON payload.";
+          return;
+        }
+        const byteLen = new TextEncoder().encode(JSON.stringify(parsed)).length;
+        const spilled = byteLen > 4096;
+        els.claimPill.textContent = spilled ? `${byteLen} B (spilled)` : `${byteLen} B (inline)`;
+        els.claimPill.className = spilled ? "panel-pill emerald" : "panel-pill";
+
+        const path = els.claimPathInput.value.trim();
+        let target = parsed;
+        if (path) {
+          for (const seg of path.split(".")) {
+            if (target && typeof target === "object" && seg in target) {
+              target = target[seg];
+            } else {
+              els.claimOutputBox.textContent = `Path "${path}" not found.`;
+              return;
+            }
+          }
+        }
+        const offset = Math.max(0, Number(els.claimOffsetInput.value) || 0);
+        const limit = Math.max(1, Number(els.claimLimitInput.value) || 3);
+        const uri = `mcp3://handle/${fnvHex64(raw)}`;
+        const view = Array.isArray(target)
+          ? { uri, bytes: byteLen, spilled, total: target.length, offset, limit, items: target.slice(offset, offset + limit) }
+          : { uri, bytes: byteLen, spilled, value: target };
+        els.claimOutputBox.textContent = JSON.stringify(view, null, 2);
+      }
+
+      function updateLinter() {
+        const raw = els.lintToolInput.value.trim();
+        if (!raw) {
+          els.lintScorePill.textContent = "-- / 100";
+          els.lintScorePill.className = "panel-pill";
+          els.lintBreakdownBox.innerHTML = "";
+          els.lintFindingsList.innerHTML = "";
+          return;
+        }
+        let tool;
+        try {
+          tool = JSON.parse(raw);
+        } catch {
+          els.lintScorePill.textContent = "JSON error";
+          els.lintScorePill.className = "panel-pill ember";
+          return;
+        }
+
+        const name = String(tool.name || "");
+        const desc = String(tool.description || "");
+        const props = (tool.inputSchema || tool.parameters || {}).properties || {};
+        const ann = tool.annotations || {};
+        const findings = [];
+
+        let purity = 25;
+        if (!name) { purity -= 10; findings.push("Missing tool name."); }
+        if (/\b(orchestrate|execute_all|run_pipeline|multi_step)\b/i.test(`${name} ${desc}`)) {
+          purity -= 15; findings.push("Avoid mega-workflow names; decompose into atomic tools.");
+        }
+
+        const rawTokens = estTokens(JSON.stringify(tool));
+        const budget = rawTokens <= 450 ? 20 : rawTokens <= 700 ? 14 : 6;
+        if (budget < 20) findings.push(`Schema uses ~${rawTokens} tokens (> 450 target).`);
+
+        let annPts = 0;
+        ["readOnlyHint", "idempotentHint", "destructiveHint", "openWorldHint"].forEach((h) => {
+          if (typeof ann[h] === "boolean") annPts += 5;
+          else findings.push(`Missing boolean annotation: ${h}`);
+        });
+
+        const hasOut = Boolean(tool.outputSchema && Object.keys(tool.outputSchema).length);
+        const hasProse = /\b(returns?|outputs?|produces?|yields?)\b/i.test(desc) && desc.length >= 20;
+        const contract = (hasOut && hasProse) ? 15 : (hasOut || hasProse) ? 12 : (desc.length >= 16 ? 7 : 0);
+        if (contract < 12) findings.push("Clarify return structure or add outputSchema.");
+
+        let hygiene = 20;
+        for (const key of Object.keys(props)) {
+          if (/(password|secret|api[_-]?key|private[_-]?key|token)/i.test(key)) {
+            hygiene -= 10;
+            findings.push(`Parameter "${key}" exposes credential input.`);
+          }
+        }
+        hygiene = Math.max(0, hygiene);
+
+        const total = purity + budget + annPts + contract + hygiene;
+        els.lintScorePill.textContent = `${total} / 100`;
+        els.lintScorePill.className = total >= 80 ? "panel-pill emerald" : "panel-pill ember";
+        els.lintBreakdownBox.innerHTML = [
+          ["Purity", `${purity}/25`],
+          ["Budget", `${budget}/20`],
+          ["Annotations", `${annPts}/20`],
+          ["Contract", `${contract}/15`],
+          ["Hygiene", `${hygiene}/20`]
+        ].map(([k, v]) => `<div class="stat-chip"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("");
+        els.lintFindingsList.innerHTML = findings.length
+          ? findings.map((f) => `<div class="finding-item">${escapeHtml(f)}</div>`).join("")
+          : `<div class="trace-item"><span>Signature: ${escapeHtml(compactSig(tool))}</span><span>100% pure</span></div>`;
+      }
+
+      function loadSampleWorkflow() {
+        state.activePreset = "sample-release";
+        els.intentInput.value = "build release bundle, fetch staging config, deploy, and verify health";
+        els.skillInput.value = SAMPLE_SKILL;
+        els.toolsInput.value = JSON.stringify(SAMPLE_TOOLS, null, 2);
+        els.dagJsonInput.value = JSON.stringify(SAMPLE_DAG, null, 2);
+        const oversized = {
+          records: Array.from({ length: 48 }, (_, i) => ({
+            id: `artifact-${i + 1}`,
+            service: "checkout-api",
+            digest: `sha256:${String(i + 1000).padStart(8, "0")}abcdef`,
+            notes: "Immutable release manifest record kept in Claim-Check memory."
+          }))
+        };
+        els.claimPayloadInput.value = JSON.stringify(oversized, null, 2);
+        els.claimPathInput.value = "records";
+        els.lintToolInput.value = JSON.stringify(SAMPLE_TOOLS[0], null, 2);
+
+        updateCapsule();
+        runDagSimulation();
+        updateClaimCheck();
+        updateLinter();
+      }
+
+      document.querySelectorAll("[data-mobile-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-mobile-tab");
+          document.querySelectorAll("[data-mobile-tab]").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          document.querySelectorAll(".studio-column").forEach((col) => col.classList.remove("mobile-active"));
+          document.querySelectorAll("[data-panel]").forEach((p) => p.classList.remove("mobile-hidden"));
+
+          if (target === "capsules" || target === "dag") {
+            document.querySelector(`.studio-column[data-col="${target}"]`).classList.add("mobile-active");
+          } else {
+            const rightCol = document.querySelector('.studio-column[data-col="right"]');
+            rightCol.classList.add("mobile-active");
+            rightCol.querySelectorAll("[data-panel]").forEach((p) => {
+              if (p.getAttribute("data-panel") !== target) p.classList.add("mobile-hidden");
+            });
+          }
+        });
+      });
+
+      els.loadSampleBtn.addEventListener("click", loadSampleWorkflow);
+      els.intentInput.addEventListener("input", updateCapsule);
+      els.skillInput.addEventListener("input", updateCapsule);
+      els.toolsInput.addEventListener("input", updateCapsule);
+      els.runDagBtn.addEventListener("click", runDagSimulation);
+      els.failStep3Toggle.addEventListener("change", runDagSimulation);
+      els.dagJsonInput.addEventListener("input", runDagSimulation);
+      els.claimPayloadInput.addEventListener("input", updateClaimCheck);
+      els.claimPathInput.addEventListener("input", updateClaimCheck);
+      els.claimOffsetInput.addEventListener("input", updateClaimCheck);
+      els.claimLimitInput.addEventListener("input", updateClaimCheck);
+      els.lintToolInput.addEventListener("input", updateLinter);
+
+      renderDagSvg([], new Map(), new Map(), false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s tests -v
+
+  node-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Run Node ESM tests
+        run: node --test tests/mcp-capsules.test.mjs
+
+  hygiene-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static secret and private key scan
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          patterns = [
+              re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+              re.compile(r"Bearer\s+[A-Za-z0-9._-]{24,}"),
+          ]
+          root = pathlib.Path(".")
+          hits = []
+          for p in root.rglob("*"):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              text = p.read_text(encoding="utf-8", errors="ignore")
+              for pat in patterns:
+                  if pat.search(text):
+                      hits.append(f"{p}: {pat.pattern}")
+          if hits:
+              print("Hygiene scan failed:", hits)
+              sys.exit(1)
+          print("Hygiene scan passed cleanly.")
+          PY

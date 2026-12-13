@@ -1,0 +1,45 @@
+{
+  "name": "@inception-engine-systems/mcp-capsules",
+  "version": "1.0.0",
+  "description": "Zero-dependency SDK for compiled MCP Capability Capsules, Kahn parallel-wave Saga DAGs, 4 KB Claim-Check handles, and 100-point schema purity linting.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "src/",
+    "specs/",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/mcp-capsules.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "dag",
+    "saga",
+    "claim-check",
+    "ai-agents"
+  ],
+  "author": "Justin Aharoni <jaharoni@users.noreply.github.com> (https://justinaharoni.com)",
+  "license": "Apache-2.0",
+  "homepage": "https://inception-engine-systems.github.io/mcp-capsules/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Inception-Engine-Systems/mcp-capsules.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Inception-Engine-Systems/mcp-capsules/issues"
+  }
+}

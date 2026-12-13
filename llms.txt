@@ -1,0 +1,25 @@
+# mcp-capsules
+
+> Zero-dependency Python and TypeScript SDKs for compiled MCP Capability Capsules, deterministic Kahn parallel-wave DAGs with Saga rollbacks, 4 KB Claim-Check handles, and 100-point Host-Orchestration Purity linting.
+
+- Repository: https://github.com/Inception-Engine-Systems/mcp-capsules
+- Interactive Workbench: https://inception-engine-systems.github.io/mcp-capsules/
+- Organization: https://inceptionengine.systems
+- Author: https://justinaharoni.com
+- License: Apache-2.0
+- MCP Extension Namespace: `systems.inceptionengine/*`
+
+## Core Capabilities
+
+- `systems.inceptionengine/capsules`: AST Markdown skill micro-slicer (`<= 350` tokens per section) + compact TypeScript call signature compiler (~80%+ schema token reduction) via `compile_capsule` / `compileCapsule`.
+- `systems.inceptionengine/wave-dag`: Deterministic Kahn topological wave scheduler with parallel execution, `$node.<id>.<path>` / `$handle:<uri>#<path>` / `$input.<key>` zero-copy RAM wiring, SHA-256 pure-read memoization, `expected_fields` contract checks, and reverse-order Saga compensation via `execute_wave_dag` / `executeWaveDag`.
+- `systems.inceptionengine/claim-check`: Automatic 4,096-byte payload spill to `mcp3://handle/<sha256>` with dot-path projection and pagination via `ClaimCheckVault` / `ClaimCheckStore`.
+- Schema Purity Linter: 100-point `audit_tool_schema` / `auditToolSchema` evaluating atomic primitive purity, token budget, MCP `annotations`, output contract clarity, and secret-free schema hygiene.
+
+## Key Files
+
+- [Specification Enhancement Proposal](specs/SEP-CAPSULES-DAGS-CLAIMCHECK.md)
+- [Python SDK](mcp_capsules/__init__.py)
+- [TypeScript / ESM SDK](src/index.mjs)
+- [Type Definitions](src/index.d.ts)
+- [Interactive Workbench](docs/index.html)

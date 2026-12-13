@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "repository": "Inception-Engine-Systems/mcp-capsules",
+  "owner": "Inception-Engine-Systems",
+  "name": "mcp-capsules",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "visibility": "public",
+  "defaultBranch": "main",
+  "description": "Zero-dependency Python & TypeScript SDKs for compiled MCP Capability Capsules, Kahn parallel-wave DAGs with Saga rollbacks, 4 KB Claim-Check handles, and 100-point schema purity linting.",
+  "homepage": "https://inception-engine-systems.github.io/mcp-capsules/",
+  "topics": [
+    "model-context-protocol",
+    "mcp",
+    "ai-agents",
+    "dag-execution",
+    "saga-pattern",
+    "token-optimization",
+    "claim-check",
+    "typescript"
+  ],
+  "pages": {
+    "enabled": true,
+    "branch": "main",
+    "path": "/docs"
+  },
+  "packages": {
+    "python": {
+      "name": "mcp-capsules",
+      "version": "1.0.0",
+      "requiresPython": ">=3.10"
+    },
+    "npm": {
+      "name": "@inception-engine-systems/mcp-capsules",
+      "version": "1.0.0",
+      "engines": {
+        "node": ">=20"
+      }
+    }
+  },
+  "releaseTag": {
+    "tag": "v1.0.0",
+    "title": "mcp-capsules v1.0.0 — Compiled MCP Capability Capsules, Wave DAGs & Claim-Check SDK",
+    "notes": "Initial public Apache-2.0 release featuring the SEP specification (systems.inceptionengine/capsules, wave-dag, claim-check), zero-dependency Python 3.10+ and Node 20+ ESM/TypeScript SDKs, 100-point schema purity linter, and interactive GitHub Pages workbench."
+  },
+  "publishChecklist": [
+    "Create public GitHub repo Inception-Engine-Systems/mcp-capsules",
+    "git remote add origin https://github.com/Inception-Engine-Systems/mcp-capsules.git",
+    "git push -u origin main",
+    "git tag -a v1.0.0 -m 'v1.0.0' && git push origin v1.0.0",
+    "Enable GitHub Pages from main /docs in repository settings"
+  ]
+}

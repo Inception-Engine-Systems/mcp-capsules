@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-capsules"
+version = "1.0.0"
+description = "Zero-dependency SDK for compiled MCP Capability Capsules, Kahn parallel-wave Saga DAGs, 4 KB Claim-Check handles, and 100-point schema purity linting."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Justin Aharoni", email = "jaharoni@users.noreply.github.com"}
+]
+keywords = ["mcp", "model-context-protocol", "dag", "saga", "claim-check", "ai-agents"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.scripts]
+mcp-capsules = "mcp_capsules.cli:main"
+
+[project.urls]
+Homepage = "https://inception-engine-systems.github.io/mcp-capsules/"
+Repository = "https://github.com/Inception-Engine-Systems/mcp-capsules"
+Specification = "https://github.com/Inception-Engine-Systems/mcp-capsules/blob/main/specs/SEP-CAPSULES-DAGS-CLAIMCHECK.md"
+Issues = "https://github.com/Inception-Engine-Systems/mcp-capsules/issues"
+
+[tool.setuptools.packages.find]
+include = ["mcp_capsules*"]
